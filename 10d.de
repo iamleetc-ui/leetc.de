@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>經典德瑞10日互動行程模板｜26EUD25BR</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .alpine-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #0e7490 100%);
+    }
+    .day-pill-active {
+      background: linear-gradient(135deg, #0369a1 0%, #0e7490 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(3, 105, 161, 0.25);
+    }
+    .day-pill-inactive {
+      background-color: #ffffff;
+      color: #334155;
+      border-color: #e2e8f0;
+    }
+    .day-pill-inactive:hover {
+      border-color: #7dd3fc;
+      background-color: #f0f9ff;
+    }
+    .tab-active {
+      color: #0369a1;
+      border-bottom: 2px solid #0369a1;
+      font-weight: 600;
+    }
+    .tab-inactive {
+      color: #64748b;
+      border-bottom: 2px solid transparent;
+    }
+    .tab-inactive:hover {
+      color: #0f172a;
+    }
+    .gmap-frame {
+      height: 320px;
+      width: 100%;
+      border: 0;
+      border-radius: 0.75rem;
+      background-color: #e2e8f0;
+    }
+    @media (min-width: 640px) {
+      .gmap-frame {
+        height: 400px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .gmap-frame {
+        height: 440px;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .pin-active {
+      background-color: #e0f2fe !important;
+      border-color: #0284c7 !important;
+      box-shadow: 0 1px 4px rgba(2, 132, 199, 0.15);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 72px;
+      right: 16px;
+      z-index: 9999;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    @media (min-width: 1024px) {
+      .toast {
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="alpine-gradient text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-3 sm:py-4">
+      <div class="flex flex-col gap-1">
+        <div class="text-[11px] font-medium text-sky-200/95">2026/12/25（五）～ 2027/01/03（日）</div>
+        <h1 class="text-lg sm:text-2xl font-bold tracking-tight leading-snug">經典德瑞 10 日互動行程模板</h1>
+        <p class="text-xs text-sky-100/85">少女峰 · 馬特宏峰 · 冰河列車 · 黃金快線列車 · 新天鵝堡 · 國王湖</p>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200 text-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-5 sm:gap-6 overflow-x-auto no-scrollbar">
+        <button data-tab="itinerary" class="nav-tab tab-active shrink-0 py-3 text-sm whitespace-nowrap transition">📅 行程與地圖</button>
+        <button data-tab="weather" class="nav-tab tab-inactive shrink-0 py-3 text-sm whitespace-nowrap transition">🌡️ 天氣・濕度總表</button>
+        <button data-tab="logistics" class="nav-tab tab-inactive shrink-0 py-3 text-sm whitespace-nowrap transition">✈️ 航班與飯店</button>
+        <button data-tab="checklist" class="nav-tab tab-inactive shrink-0 py-3 text-sm whitespace-nowrap transition">🧳 打包清單 <span id="checklistBadge" class="ml-1 text-xs bg-sky-100 text-sky-700 px-1.5 py-0.5 rounded-full font-semibold">0/0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-24 lg:py-6 flex-1">
+
+    <!-- Tab 1: Itinerary & Interactive Google Maps -->
+    <section id="tab-itinerary" class="tab-panel space-y-5">
+      <!-- Day Selector Bar -->
+      <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-2.5 px-0.5">
+          <span class="text-xs font-semibold text-slate-500 tracking-wide whitespace-nowrap">
+            <span class="sm:hidden">選擇天數</span>
+            <span class="hidden sm:inline">選擇行程天數（點擊切換景點、Google Maps 定位與天氣濕度）</span>
+          </span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="prevDayBtn" class="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 whitespace-nowrap shrink-0 transition">← 前一天</button>
+            <button id="nextDayBtn" class="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 whitespace-nowrap shrink-0 transition">後一天 →</button>
+          </div>
+        </div>
+        <div id="daySelector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 snap-x snap-mandatory"></div>
+      </div>
+
+      <!-- Grid: Day Details + Google Maps -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left: Day Details -->
+        <div id="dayDetailContainer" class="lg:col-span-7 space-y-4"></div>
+
+        <!-- Right: Embedded Interactive Google Maps -->
+        <div id="mapSection" class="lg:col-span-5 space-y-4 lg:sticky lg:top-4 scroll-mt-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="min-w-0">
+                <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">📍 Google Maps 互動定位</h2>
+                <p id="mapSubtitle" class="text-xs text-slate-500 mt-0.5 truncate">顯示當日景點與飯店位置</p>
+              </div>
+              <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-lg shrink-0">
+                <button id="mapModePinBtn" class="text-xs font-semibold px-2.5 py-1.5 rounded-md bg-white text-sky-700 shadow-sm whitespace-nowrap transition">單點定位</button>
+                <button id="mapModeRouteBtn" class="text-xs font-medium px-2.5 py-1.5 rounded-md text-slate-600 hover:text-slate-900 whitespace-nowrap transition">當日路線</button>
+              </div>
+            </div>
+
+            <div class="relative rounded-xl overflow-hidden border border-slate-200">
+              <iframe
+                id="gmapIframe"
+                class="gmap-frame"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+                title="Google Maps 互動行程地圖"
+              ></iframe>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-3 pt-3 border-t border-slate-100">
+              <span id="currentPinLabel" class="text-xs text-slate-600 font-medium truncate max-w-[200px] sm:max-w-[240px]">—</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <a id="currentPinGmapLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2.5 py-1.5 rounded-lg transition">
+                  <span>開啟此點</span><span>↗</span>
+                </a>
+                <a id="dailyRouteGmapLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 px-2.5 py-1.5 rounded-lg transition">
+                  <span>完整導航路線</span><span>↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Jump Pins List -->
+          <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-2.5">
+              <h3 class="text-xs font-bold text-slate-600 uppercase tracking-wider">點選切換 Google Maps 地圖定位</h3>
+              <button id="toggleAllRouteBtn" class="text-[11px] font-semibold text-sky-700 hover:text-sky-600 bg-sky-50 border border-sky-200 px-2 py-1 rounded-md transition">歐洲總路線</button>
+            </div>
+            <div id="mapPinsList" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Weather Overview -->
+    <section id="tab-weather" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">10 天行程高低溫、相對濕度與降雨／降雪機率趨勢</h2>
+            <p id="weatherSourceSubtitle" class="text-xs text-slate-500 mt-0.5">點擊綠色官方氣象來源可直接開啟預報頁面（數值由 Open-Meteo 即時自動更新，°C / % / m/s）</p>
+          </div>
+          <div class="flex items-center gap-2 self-start shrink-0">
+            <button id="refreshWeatherBtn" class="text-xs font-semibold bg-sky-600 hover:bg-sky-500 active:bg-sky-700 text-white px-3 py-1.5 rounded-lg whitespace-nowrap transition">↻ 即時更新天氣</button>
+            <span class="text-xs bg-sky-50 text-sky-700 border border-sky-200 px-2.5 py-1 rounded-full whitespace-nowrap">°C · % · m/s</span>
+          </div>
+        </div>
+        <div class="relative h-64 sm:h-80 w-full">
+          <canvas id="weatherChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+          <h2 class="text-sm sm:text-base font-bold text-slate-800">每日天氣預報、相對濕度與穿著建議總表</h2>
+          <span class="sm:hidden text-[11px] text-slate-400 whitespace-nowrap shrink-0">左右滑動 →</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-3 py-2.5 whitespace-nowrap">天數 / 日期</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">地區</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">氣溫（°C）</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">相對濕度</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">風速（m/s）</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">天氣 / 降水</th>
+                <th class="px-3 py-2.5 min-w-[220px] max-w-[280px]">穿著建議重點</th>
+                <th class="px-3 py-2.5 whitespace-nowrap">來源</th>
+              </tr>
+            </thead>
+            <tbody id="weatherTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Flights & Hotels -->
+    <section id="tab-logistics" class="tab-panel hidden space-y-5">
+      <!-- Leader & Assembly Info -->
+      <div class="bg-gradient-to-r from-sky-50 to-cyan-50 border border-sky-200 rounded-xl p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs font-semibold text-sky-700 uppercase tracking-wider">集合與領隊資訊</div>
+          <div class="text-base font-bold text-slate-900">2026/12/25（五）20:55 · 桃園機場第二航廈 長榮 20 號櫃台</div>
+          <div class="text-sm text-slate-700">領隊：王緯華 小姐 ｜ 聯絡電話：<span class="text-slate-500">已隱藏（詳見行前說明書）</span></div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs">
+          <span class="bg-white border border-sky-200 text-sky-800 px-3 py-1.5 rounded-lg font-medium">🎁 歐規轉接頭 ×1</span>
+          <span class="bg-white border border-sky-200 text-sky-800 px-3 py-1.5 rounded-lg font-medium">🎁 行李束帶 ×1</span>
+          <span class="bg-white border border-sky-200 text-sky-800 px-3 py-1.5 rounded-lg font-medium">🎁 歐洲4G卡 (1GB/天)</span>
+        </div>
+      </div>
+
+      <!-- Flights -->
+      <div>
+        <h2 class="text-base font-bold text-slate-800 mb-3">✈️ 航班資訊（長榮航空）</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2.5 py-0.5 rounded-full">去程</span>
+              <span class="text-sm font-bold text-slate-800">長榮航空 BR071</span>
+            </div>
+            <div class="flex items-center justify-between text-center gap-2">
+              <div>
+                <div class="text-2xl font-bold text-slate-900">23:25</div>
+                <div class="text-xs font-semibold text-slate-600 mt-0.5">TPE 桃園機場</div>
+                <div class="text-xs text-slate-400">2026/12/25（五）</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="text-xs text-slate-400">飛行 14:40</span>
+                <div class="w-full h-0.5 bg-slate-200 relative my-1.5">
+                  <span class="absolute -top-2 left-1/2 -translate-x-1/2 text-xs">✈️</span>
+                </div>
+                <span class="text-xs text-sky-600 font-medium">直飛</span>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-slate-900">07:05<sup class="text-xs text-amber-600">+1</sup></div>
+                <div class="text-xs font-semibold text-slate-600 mt-0.5">MUC 慕尼黑機場</div>
+                <div class="text-xs text-slate-400">2026/12/26（六）</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold bg-sky-100 text-sky-700 px-2.5 py-0.5 rounded-full">回程</span>
+              <span class="text-sm font-bold text-slate-800">長榮航空 BR072</span>
+            </div>
+            <div class="flex items-center justify-between text-center gap-2">
+              <div>
+                <div class="text-2xl font-bold text-slate-900">11:30</div>
+                <div class="text-xs font-semibold text-slate-600 mt-0.5">MUC 慕尼黑機場</div>
+                <div class="text-xs text-slate-400">2027/01/02（六）</div>
+              </div>
+              <div class="flex-1 flex flex-col items-center px-2">
+                <span class="text-xs text-slate-400">飛行 12:00</span>
+                <div class="w-full h-0.5 bg-slate-200 relative my-1.5">
+                  <span class="absolute -top-2 left-1/2 -translate-x-1/2 text-xs">✈️</span>
+                </div>
+                <span class="text-xs text-sky-600 font-medium">直飛</span>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-slate-900">06:30<sup class="text-xs text-amber-600">+1</sup></div>
+                <div class="text-xs font-semibold text-slate-600 mt-0.5">TPE 桃園機場</div>
+                <div class="text-xs text-slate-400">2027/01/03（日）</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hotels -->
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-base font-bold text-slate-800">🏨 住宿飯店一覽</h2>
+          <span class="text-xs text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">備註：德瑞山區飯店多僅設暖氣無冷氣；部分為德式雙人房（同床框）</span>
+        </div>
+        <div id="hotelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Checklist -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-800">冬季德瑞行前打包清單</h2>
+            <p class="text-xs text-slate-500 mt-0.5">勾選進度自動保存在您的瀏覽器中；可依個人需求新增項目</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-sm font-bold text-sky-700" id="checklistProgressText">已完成 0 / 0</div>
+            <button id="resetChecklistBtn" class="text-xs text-slate-500 hover:text-rose-600 border border-slate-200 px-2.5 py-1 rounded-md transition">重置勾選</button>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-5">
+          <div id="checklistProgressBar" class="h-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <form id="addChecklistForm" class="flex flex-col sm:flex-row gap-2 mb-5">
+          <select id="newItemCategory" class="text-sm border border-slate-300 rounded-lg px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="保暖衣物">保暖衣物</option>
+            <option value="雪地配件">雪地配件</option>
+            <option value="證件與電子">證件與電子</option>
+            <option value="日用品與藥品">日用品與藥品</option>
+          </select>
+          <input id="newItemInput" type="text" placeholder="新增自訂打包項目（例如：暖暖包 10 片）" class="flex-1 text-sm border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <button type="submit" class="text-sm font-semibold bg-sky-600 hover:bg-sky-500 text-white px-4 py-2 rounded-lg transition">+ 新增</button>
+        </form>
+
+        <div id="checklistCategories" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>資料來源：雄獅旅遊行程、中央氣象署 CWA／MeteoSwiss／DWD 官方預報（數值由 Open-Meteo 即時更新，°C / % / m/s）、Google Maps</span>
+      <span>⚠️ 實際天氣、濕度與景區開放狀況請於出發前再度確認</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation Bar -->
+  <div id="mobileBottomBar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200 px-3 py-2 flex items-center justify-between gap-2 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+    <button id="mobilePrevDayBtn" class="px-3 py-2 rounded-lg bg-slate-100 active:bg-slate-200 text-slate-700 text-xs font-semibold whitespace-nowrap shrink-0">← 前一天</button>
+    <div id="mobileDayLabel" class="text-xs font-bold text-slate-800 whitespace-nowrap truncate">D1 · 12/25</div>
+    <button id="mobileJumpMapBtn" class="px-2.5 py-2 rounded-lg bg-sky-50 border border-sky-200 text-sky-700 text-xs font-semibold whitespace-nowrap shrink-0">📍 地圖</button>
+    <button id="mobileNextDayBtn" class="px-3 py-2 rounded-lg bg-sky-600 active:bg-sky-700 text-white text-xs font-semibold whitespace-nowrap shrink-0">後一天 →</button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast opacity-0 pointer-events-none translate-y-2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg"></div>
+
+  <script>
+    const itineraryData = [
+      {
+        day: 1,
+        date: "2026/12/25",
+        weekday: "五",
+        title: "台中逢甲公園 → 桃園機場 / 慕尼黑",
+        region: "西屯逢甲 → 桃園（機上過夜）",
+        distance: "包車 140 km + 直飛 14:40",
+        meals: { breakfast: "—", lunch: "—", dinner: "機上簡餐" },
+        hotel: null,
+        notes: [
+          "去程包車：17:30 西屯區逢甲公園出發，經國道1號（140 km，預估車程約 1 小時 53 分），預計約 19:23 抵達桃園機場第二航廈。",
+          "集合時間：20:55 桃園機場第二航廈 長榮 20 號櫃台（提前約 1.5 小時抵達，緩衝充裕）",
+          "領隊：王緯華 小姐（電話已隱藏，詳見行前說明書）",
+          "搭乘長榮航空 BR071（23:25 起飛 → 隔日 07:05 抵達慕尼黑）"
+        ],
+        stops: [
+          { name: "逢甲公園（西屯區）", type: "spot", zoom: 16, desc: "17:30 包車出發 → 國道1號（140 km，約 1 小時 53 分）", query: "逢甲公園 台中市西屯區" },
+          { name: "桃園國際機場 第二航廈", type: "airport", zoom: 14, desc: "約 19:23 抵達｜20:55 集合（長榮 20 號櫃台）｜BR071 23:25 起飛", query: "Taiwan Taoyuan International Airport Terminal 2" }
+        ],
+        weather: {
+          location: "台中西屯",
+          icon: "☁️",
+          condition: "多雲",
+          low: 14,
+          high: 21,
+          humidity: 84,
+          humidityNote: "偏濕涼",
+          precip: 15,
+          precipType: "降雨",
+          lat: 24.1769, lng: 120.6405, model: "best_match", wind: "北風 8.5 m/s",
+          windSpeedMs: 8.5,
+          agencyName: "中央氣象署 CWA",
+          source: "中央氣象署 CWA",
+          sourceUrl: "https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=66",
+          shortTip: "防風輕便外套；好穿球鞋"
+        },
+        clothing: {
+          inner: "透氣長袖棉質上衣或薄發熱衣，方便長途飛行活動",
+          mid: "寬鬆針織衫或刷毛衛衣（機艙冷氣較強）",
+          outer: "防撥水輕便外套（出門有雨濕度高），厚羽絨衣先收納於隨身袋",
+          accessories: "頸枕、眼罩、保濕護唇膏、彈性襪、折疊傘與好穿脫的球鞋"
+        }
+      },
+      {
+        day: 2,
+        date: "2026/12/26",
+        weekday: "六",
+        title: "慕尼黑 → 聖加倫 → 蘇黎世近郊",
+        region: "瑞士 · 聖加倫／蘇黎世",
+        distance: "229 km + 62 km",
+        meals: { breakfast: "機上", lunch: "西式三道式", dinner: "中式六菜一湯" },
+        hotel: {
+          name: "HARRY’S HOME ZURICH-LIMMATTAL",
+          address: "INDUSTRIESTRASSE 160/162, 8957 SPREITENBACH, CH",
+          tel: "43-5012141024",
+          query: "harry's home Zurich-Limmattal Industriestrasse 160 Spreitenbach"
+        },
+        notes: [
+          "聖加倫大教堂若遇教堂彌撒或其他活動無法入內請見諒。",
+          "聖加倫修道院圖書館若遇休館或特殊活動無法入內，退門票費用 10 瑞朗。"
+        ],
+        stops: [
+          { name: "慕尼黑國際機場 (MUC)", type: "airport", zoom: 12, desc: "07:05 抵達德國慕尼黑機場", query: "Munich Airport MUC" },
+          { name: "聖加倫舊城區 (St. Gallen Old Town)", type: "spot", zoom: 15, desc: "自由活動，欣賞彩繪凸肚窗建築", query: "St. Gallen Old Town Switzerland" },
+          { name: "聖加倫大教堂 (Kathedrale St. Gallen)", type: "spot", zoom: 16, desc: "入內參觀（世界文化遺產巴洛克雙塔教堂）", query: "Abbey Cathedral of Saint Gallen" },
+          { name: "聖加倫修道院圖書館", type: "spot", zoom: 16, desc: "入內參觀（中世紀最美巴洛克圖書館之一）", query: "Abbey Library of Saint Gall" },
+          { name: "HARRY’S HOME ZURICH-LIMMATTAL", type: "hotel", zoom: 15, desc: "蘇黎世近郊住宿飯店", query: "harry's home Zurich-Limmattal Spreitenbach" }
+        ],
+        weather: {
+          location: "聖加倫",
+          icon: "☀️",
+          condition: "晴朗",
+          low: 4,
+          high: 9,
+          humidity: 86,
+          humidityNote: "偏濕冷",
+          precip: 15,
+          precipType: "降雨",
+          lat: 47.4232, lng: 9.3772, model: "icon_seamless", wind: "南風 1.3 m/s",
+          agencyName: "瑞士氣象局 MeteoSwiss",
+          source: "瑞士氣象局 MeteoSwiss",
+          sourceUrl: "https://www.meteoswiss.admin.ch/",
+          shortTip: "防風大衣／羽絨衣；圍巾、防水靴"
+        },
+        clothing: {
+          inner: "吸濕排汗長袖發熱衣（室內教堂與餐廳暖氣強）",
+          mid: "保暖毛衣或輕薄抓絨衣",
+          outer: "防風保暖大衣或中長版羽絨外套",
+          accessories: "圍巾、薄手套、防滑好走的防水靴（石板路步行多）"
+        }
+      },
+      {
+        day: 3,
+        date: "2026/12/27",
+        weekday: "日",
+        title: "蘇黎世近郊 → 安德馬特 → 🚆 冰河列車 → 瓦萊州",
+        region: "瑞士 · 安德馬特／布里格／菲斯普",
+        distance: "108 km + 景觀鐵道",
+        meals: { breakfast: "飯店自助式", lunch: "西式三道式", dinner: "西式三道式" },
+        hotel: {
+          name: "BAXTER HOTEL",
+          address: "BAHNHOFSTRASSE 2, VISP, CH-3930, SWITZERLAND",
+          tel: "41-27-9483800",
+          query: "Baxter Hotel Bahnhofstrasse 2 Visp Switzerland"
+        },
+        notes: [
+          "冰河列車普通艙（安德馬特 → 布里格）若客滿改搭相同路線之瑞士國鐵並退費 NT$1,000/人；若遇氣候或維修全面停駛則改搭大巴並退火車票費用。"
+        ],
+        stops: [
+          { name: "HARRY’S HOME ZURICH-LIMMATTAL", type: "hotel", zoom: 14, desc: "出發地", query: "harry's home Zurich-Limmattal Spreitenbach" },
+          { name: "安德馬特車站 (Andermatt)", type: "spot", zoom: 14, desc: "搭乘冰河列車起站", query: "Andermatt railway station Switzerland" },
+          { name: "布里格車站 (Brig)", type: "spot", zoom: 14, desc: "冰河列車普通艙終點站", query: "Brig railway station Switzerland" },
+          { name: "BAXTER HOTEL (Visp)", type: "hotel", zoom: 15, desc: "瓦萊州小鎮住宿飯店", query: "Baxter Hotel Visp Switzerland" }
+        ],
+        weather: {
+          location: "安德馬特",
+          icon: "⛅",
+          condition: "多雲時晴",
+          low: -7,
+          high: 1,
+          humidity: 72,
+          humidityNote: "山區適中偏乾",
+          precip: 20,
+          precipType: "降雪",
+          lat: 46.6356, lng: 8.5944, model: "icon_seamless", wind: "西北風 2.2 m/s",
+          agencyName: "瑞士氣象局 MeteoSwiss",
+          source: "瑞士氣象局 MeteoSwiss",
+          sourceUrl: "https://www.meteoswiss.admin.ch/",
+          shortTip: "防水羽絨外套；毛帽、雪靴、墨鏡"
+        },
+        clothing: {
+          inner: "厚款發熱衣＋發熱褲（月台候車氣溫在零下）",
+          mid: "刷毛外套或針織毛衣（列車內暖氣舒適，方便穿脫）",
+          outer: "防水防風羽絨外套",
+          accessories: "毛帽、保暖防水手套、防滑雪靴、墨鏡（雪地反光強）"
+        }
+      },
+      {
+        day: 4,
+        date: "2026/12/28",
+        weekday: "一",
+        title: "策馬特 → 🚆 戈爾內格拉特登山火車（眺望馬特宏峰）→ 洛書堡隧道",
+        region: "瑞士 · 策馬特／馬特宏峰／茵特拉根",
+        distance: "登山鐵道 + 國鐵",
+        meals: { breakfast: "飯店自助式", lunch: "瓦萊州羊肉風味餐", dinner: "瑞士起司火鍋風味餐" },
+        hotel: {
+          name: "THE HEY HOTEL",
+          address: "HÖHEWEG 7, 3800 INTERLAKEN, SWITZERLAND",
+          tel: "41-33-827-8787",
+          query: "THE HEY HOTEL Höheweg 7 Interlaken Switzerland"
+        },
+        notes: [
+          "戈爾內格拉特登山火車抵達標高 3,130m 觀景台眺望馬特宏峰；若停駛改搭纜車前往馬特宏峰冰川天堂；若全停駛則改於策馬特自由活動並退費。",
+          "隨後經洛書堡山岳路線搭乘瑞士國鐵前往茵特拉根（連泊 2 晚）。"
+        ],
+        stops: [
+          { name: "策馬特小鎮 (Zermatt)", type: "spot", zoom: 14, desc: "無煙山城自由活動，可拍經典倒影與街景", query: "Zermatt Switzerland" },
+          { name: "戈爾內格拉特觀景台 (Gornergrat)", type: "spot", zoom: 13, desc: "標高 3,130m，近距離眺望馬特宏峰", query: "Gornergrat Observatory Switzerland" },
+          { name: "THE HEY HOTEL (Interlaken)", type: "hotel", zoom: 15, desc: "茵特拉根市中心連泊飯店（第 1 晚）", query: "THE HEY HOTEL Interlaken" }
+        ],
+        weather: {
+          location: "策馬特",
+          icon: "☀️",
+          condition: "晴朗",
+          low: -8,
+          high: 0,
+          humidity: 65,
+          humidityNote: "偏乾燥注意保濕",
+          precip: 10,
+          precipType: "降雪",
+          lat: 46.0207, lng: 7.7491, model: "icon_seamless", wind: "西北風 0.9 m/s",
+          agencyName: "瑞士氣象局 MeteoSwiss",
+          source: "瑞士氣象局 MeteoSwiss",
+          sourceUrl: "https://www.meteoswiss.admin.ch/",
+          shortTip: "厚羽絨／雪衣；墨鏡、毛帽、護唇膏"
+        },
+        clothing: {
+          inner: "美麗諾羊毛或高保暖發熱衣＋保暖衛生褲",
+          mid: "刷毛中層衣＋輕羽絨背心（3,130m 觀景台體感更冷）",
+          outer: "防風防水厚羽絨外套或兩件式雪衣",
+          accessories: "抗 UV 太陽眼鏡（必備防雪盲）、保暖毛帽、防風觸控手套、護唇膏與乳液（濕度 65% 偏乾）"
+        }
+      },
+      {
+        day: 5,
+        date: "2026/12/29",
+        weekday: "二",
+        title: "少女峰登山火車 + 艾格峰快線纜車",
+        region: "瑞士 · 少女峰／格林德瓦",
+        distance: "山區鐵道與纜車",
+        meals: { breakfast: "飯店自助式", lunch: "少女峰山頂餐廳雞腿餐", dinner: "中式六菜一湯" },
+        hotel: {
+          name: "THE HEY HOTEL",
+          address: "HÖHEWEG 7, 3800 INTERLAKEN, SWITZERLAND",
+          tel: "41-33-827-8787",
+          query: "THE HEY HOTEL Höheweg 7 Interlaken Switzerland"
+        },
+        notes: [
+          "從格林德瓦站搭乘艾格峰快線纜車至艾格冰川站，再轉乘登山齒輪火車抵達海拔 3,454m 少女峰車站，參觀冰宮並搭電梯至 3,571m 觀景台。",
+          "若纜車停駛，改為全程搭乘登山火車上下少女峰。"
+        ],
+        stops: [
+          { name: "THE HEY HOTEL (Interlaken)", type: "hotel", zoom: 14, desc: "出發與返程連泊飯店（第 2 晚）", query: "THE HEY HOTEL Interlaken" },
+          { name: "格林德瓦終點站 (Grindelwald Terminal)", type: "spot", zoom: 14, desc: "搭乘艾格峰快線纜車 (Eiger Express)", query: "Grindelwald Terminal Switzerland" },
+          { name: "少女峰山頂 (Jungfraujoch)", type: "spot", zoom: 13, desc: "海拔 3,454m 車站｜冰宮｜3,571m 觀景台", query: "Jungfraujoch Top of Europe" }
+        ],
+        weather: {
+          location: "少女峰站 (3,454m)",
+          icon: "⛅",
+          condition: "多雲時晴",
+          low: -7,
+          high: -4,
+          humidity: 65,
+          humidityNote: "高山偏乾燥",
+          precip: 5,
+          precipType: "降雪",
+          lat: 46.5475, lng: 7.9821, model: "icon_seamless", wind: "西南風 1.3 m/s",
+          agencyName: "瑞士氣象局 MeteoSwiss",
+          source: "瑞士氣象局 MeteoSwiss",
+          sourceUrl: "https://www.meteoswiss.admin.ch/",
+          shortTip: "極保暖防水羽絨；圍脖、雪鏡、雪靴"
+        },
+        clothing: {
+          inner: "全行程最保暖規格！高機能排汗發熱內衣＋發熱褲",
+          mid: "刷毛衣＋羽絨內膽，外加厚羊毛襪",
+          outer: "防水防風厚羽絨外套／Gore-Tex 雪衣",
+          accessories: "圍脖、毛帽、防風防水厚手套、抗 UV 雪鏡／墨鏡、防滑冰爪或高抓地力雪靴、保濕霜"
+        }
+      },
+      {
+        day: 6,
+        date: "2026/12/30",
+        weekday: "三",
+        title: "少女峰區 → 🚆 黃金快線列車 → 盧森 → 南德福森",
+        region: "瑞士盧森 → 德國福森",
+        distance: "鐵道 + 277 km",
+        meals: { breakfast: "飯店自助式", lunch: "自理（方便遊玩）", dinner: "巴伐利亞風味餐" },
+        hotel: {
+          name: "LUITPOLDPARK HOTEL",
+          address: "BAHNHOFSTRASSE 1-3, FUSSEN, BAVARIA, 87629, GERMANY",
+          tel: "49-83-62904 0",
+          query: "Luitpoldpark Hotel Bahnhofstrasse 1-3 Fussen Germany"
+        },
+        notes: [
+          "特別安排盧森－茵特拉根快線 (Luzern-Interlaken Express，前身為黃金列車路線) 普通艙。",
+          "盧森午餐自理，方便自由逛舊城區與湖畔。"
+        ],
+        stops: [
+          { name: "盧森舊市區 (Luzern Old Town)", type: "spot", zoom: 15, desc: "自由活動、午餐自理", query: "Old Town Lucerne Switzerland" },
+          { name: "卡貝爾橋 (Kapellbrücke)", type: "spot", zoom: 16, desc: "下車參觀（歐洲最古老木造有頂廊橋）", query: "Chapel Bridge Lucerne" },
+          { name: "盧森沈睡的石獅 (Lion Monument)", type: "spot", zoom: 16, desc: "下車參觀（哀傷的瑞士獅子雕像）", query: "Lion Monument Lucerne" },
+          { name: "LUITPOLDPARK HOTEL (Füssen)", type: "hotel", zoom: 15, desc: "南德福森小鎮住宿飯店", query: "Luitpoldpark Hotel Fussen Germany" }
+        ],
+        weather: {
+          location: "盧森（福森趨勢相近）",
+          icon: "☁️",
+          condition: "多雲",
+          low: 2,
+          high: 7,
+          humidity: 85,
+          humidityNote: "湖畔濕冷",
+          precip: 20,
+          precipType: "降雨",
+          lat: 47.0505, lng: 8.3075, model: "icon_seamless", wind: "西南風 2.7 m/s",
+          agencyName: "瑞士氣象局 MeteoSwiss",
+          source: "瑞士氣象局 MeteoSwiss",
+          sourceUrl: "https://www.meteoswiss.admin.ch/",
+          shortTip: "防風大衣／羽絨衣；折疊傘、防水靴"
+        },
+        clothing: {
+          inner: "發熱衣（搭車與拉車時間較長，舒適透氣為主）",
+          mid: "輕量針織毛衣或大學 T",
+          outer: "防風保暖大衣或羽絨外套",
+          accessories: "圍巾、手套、折疊傘（雨雪兼用）、防水防滑靴"
+        }
+      },
+      {
+        day: 7,
+        date: "2026/12/31",
+        weekday: "四",
+        title: "南德福森 → 新天鵝堡 → 慕尼黑（跨年日）",
+        region: "德國 · 新天鵝堡／慕尼黑",
+        distance: "104 km + 125 km",
+        meals: { breakfast: "飯店自助式", lunch: "德國豬腳風味餐＋啤酒一杯", dinner: "自理（方便遊玩）" },
+        hotel: {
+          name: "MERCURE HOTEL MUNCHEN SUD MESSE",
+          address: "KARL-MARX-RING 87, 81735 MUNICH, GERMANY",
+          tel: "49-89-63270",
+          query: "Mercure Hotel Muenchen Sued Messe Karl-Marx-Ring 87 Munich"
+        },
+        notes: [
+          "重要提醒：今日適逢 2026/12/31 跨年，若新天鵝堡與高天鵝堡兩堡皆休館，將改於城堡外拍照並退門票費用共每人 18 歐元。",
+          "晚餐自理，可於慕尼黑瑪麗恩廣場周邊體驗跨年氛圍。"
+        ],
+        stops: [
+          { name: "新天鵝堡 (Schloss Neuschwanstein)", type: "spot", zoom: 14, desc: "巴伐利亞夢幻童話城堡（12/31 休館備案見註記）", query: "Neuschwanstein Castle Germany" },
+          { name: "慕尼黑瑪麗恩廣場 (Marienplatz)", type: "spot", zoom: 15, desc: "下車參觀，慕尼黑市中心新市政廳廣場", query: "Marienplatz Munich Germany" },
+          { name: "MERCURE HOTEL MUNCHEN SUD MESSE", type: "hotel", zoom: 14, desc: "慕尼黑連泊飯店（第 1 晚）", query: "Mercure Hotel Muenchen Sued Messe" }
+        ],
+        weather: {
+          location: "慕尼黑（新天鵝堡略低）",
+          icon: "☁️",
+          condition: "多雲",
+          low: 1,
+          high: 3,
+          humidity: 87,
+          humidityNote: "高濕陰冷",
+          precip: 25,
+          precipType: "降雪",
+          lat: 47.5576, lng: 10.7498, model: "icon_seamless", wind: "西南風 5.8 m/s",
+          agencyName: "德國氣象局 DWD",
+          source: "德國氣象局 DWD",
+          sourceUrl: "https://www.wettergefahren.de/wetter/region/suedost/aktuell.html",
+          shortTip: "防風中長版羽絨；圍巾、手套、暖暖包"
+        },
+        clothing: {
+          inner: "長袖發熱衣（晚間戶外跨年體感風寒明顯）",
+          mid: "厚針織衫或刷毛背心",
+          outer: "防風保暖中長版羽絨衣（高濕 87% 且風速 5.8 m/s）",
+          accessories: "毛帽、圍巾、手套、暖暖包（若晚間外出跨年）、防水防滑鞋"
+        }
+      },
+      {
+        day: 8,
+        date: "2027/01/01",
+        weekday: "五",
+        title: "慕尼黑 → 國王湖遊船 → 慕尼黑（元旦）",
+        region: "德國 · 貝希特斯加登／國王湖",
+        distance: "159 km × 2",
+        meals: { breakfast: "飯店自助式", lunch: "國王湖鮮魚風味餐", dinner: "中式六菜一湯" },
+        hotel: {
+          name: "MERCURE HOTEL MUNCHEN SUD MESSE",
+          address: "KARL-MARX-RING 87, 81735 MUNICH, GERMANY",
+          tel: "49-89-63270",
+          query: "Mercure Hotel Muenchen Sued Messe Karl-Marx-Ring 87 Munich"
+        },
+        notes: [
+          "搭乘環保電動船遊覽國王湖，前往紅蔥頭教堂「聖巴爾特羅梅修道院」。",
+          "若遊船因結冰或天候因素停駛，將安排替代景點或退還船票費用。"
+        ],
+        stops: [
+          { name: "國王湖碼頭 (Königssee)", type: "spot", zoom: 14, desc: "環保電動遊船出發碼頭", query: "Konigssee Boat Pier Germany" },
+          { name: "聖巴爾特羅梅修道院 (St. Bartholomä)", type: "spot", zoom: 14, desc: "經典紅洋蔥頂教堂，四周阿爾卑斯山環繞", query: "St. Bartholomew's Church Konigssee" },
+          { name: "MERCURE HOTEL MUNCHEN SUD MESSE", type: "hotel", zoom: 14, desc: "慕尼黑連泊飯店（第 2 晚）", query: "Mercure Hotel Muenchen Sued Messe" }
+        ],
+        weather: {
+          location: "國王湖（參考慕尼黑站）",
+          icon: "🌨️",
+          condition: "陣雪濕冷",
+          low: 0,
+          high: 2,
+          humidity: 86,
+          humidityNote: "湖面濕度極高",
+          precip: 45,
+          precipType: "降雪",
+          lat: 47.5500, lng: 12.9667, model: "icon_seamless", wind: "西南風 5.4 m/s",
+          agencyName: "德國氣象局 DWD",
+          source: "德國氣象局 DWD",
+          sourceUrl: "https://www.wettergefahren.de/wetter/region/suedost/aktuell.html",
+          shortTip: "防水厚羽絨衣；雪靴、毛帽、保溫瓶"
+        },
+        clothing: {
+          inner: "高保暖發熱衣＋發熱褲（湖邊濕度 86% 體感刺冷）",
+          mid: "刷毛衣或羊毛毛衣",
+          outer: "防水防風厚羽絨外套",
+          accessories: "保暖防水手套、毛帽、圍脖、防水雪靴＋厚羊毛襪、保溫瓶裝熱水"
+        }
+      },
+      {
+        day: 9,
+        date: "2027/01/02",
+        weekday: "六",
+        title: "慕尼黑 Munich / 台北 Taipei",
+        region: "慕尼黑返程（機上過夜）",
+        distance: "直飛 12 小時 00 分",
+        meals: { breakfast: "飯店早餐", lunch: "機上", dinner: "機上" },
+        hotel: null,
+        notes: [
+          "早餐後前往慕尼黑機場辦理退稅與登機手續。",
+          "搭乘長榮航空 BR072（11:30 起飛 → 隔日 06:30 抵達桃園機場）。"
+        ],
+        stops: [
+          { name: "MERCURE HOTEL MUNCHEN SUD MESSE", type: "hotel", zoom: 14, desc: "退房前往慕尼黑機場", query: "Mercure Hotel Muenchen Sued Messe" },
+          { name: "慕尼黑國際機場 (MUC)", type: "airport", zoom: 13, desc: "BR072 11:30 起飛返台", query: "Munich Airport MUC" }
+        ],
+        weather: {
+          location: "慕尼黑",
+          icon: "⛅",
+          condition: "多雲時晴",
+          low: -1,
+          high: 3,
+          humidity: 84,
+          humidityNote: "偏濕冷",
+          precip: 30,
+          precipType: "降雪",
+          lat: 48.1374, lng: 11.5755, model: "icon_seamless", wind: "西南風 6.3 m/s",
+          agencyName: "德國氣象局 DWD",
+          source: "德國氣象局 DWD",
+          sourceUrl: "https://www.wettergefahren.de/wetter/region/suedost/aktuell.html",
+          shortTip: "舒適長袖＋保暖外套；頸枕、護唇膏"
+        },
+        clothing: {
+          inner: "輕便舒適長袖衣物（方便長途飛行）",
+          mid: "寬鬆衛衣或開襟針織衫",
+          outer: "保暖外套（上機可收納於上方行李架）",
+          accessories: "頸枕、護唇膏、乳液、退稅文件與護照隨身包"
+        }
+      },
+      {
+        day: 10,
+        date: "2027/01/03",
+        weekday: "日",
+        title: "抵達桃園機場 → 包車返回逢甲公園",
+        region: "桃園機場 → 西屯逢甲",
+        distance: "包車 138 km（約 1:30）",
+        meals: { breakfast: "機上", lunch: "—", dinner: "—" },
+        hotel: null,
+        notes: [
+          "航班抵達：預計 06:30 抵達桃園國際機場第二航廈（BR072）。",
+          "通關與領行李：一般入境含護照查驗（e-Gate 約 5 分 / 人工約 15–30 分）與領取託運行李（約 15–25 分），整體建議預留 30–60 分鐘。",
+          "包車接機時間：建議預約 07:30 抵達桃園機場接機（若全團快速通關且行李早到，最快約 07:15 可上車）。",
+          "返程車程：經國道1號（138 km，週日清晨車況順暢預估約 1 小時 30 分），預計約 09:00 返抵西屯區逢甲公園，旅程圓滿結束。"
+        ],
+        stops: [
+          { name: "桃園國際機場 第二航廈", type: "airport", zoom: 14, desc: "06:30 抵達｜通關＋領行李預留 30–60 分｜建議包車 07:30 接機", query: "Taiwan Taoyuan International Airport Terminal 2" },
+          { name: "逢甲公園（西屯區）", type: "spot", zoom: 16, desc: "國道1號（138 km，約 1 小時 30 分）｜預計約 09:00 返抵", query: "逢甲公園 台中市西屯區" }
+        ],
+        weather: {
+          location: "台中西屯",
+          icon: "🌤️",
+          condition: "晴時多雲",
+          low: 12,
+          high: 19,
+          humidity: 68,
+          humidityNote: "舒適偏涼",
+          precip: 0,
+          precipType: "降雨",
+          lat: 24.1769, lng: 120.6405, model: "best_match", wind: "北風 3.1 m/s",
+          windSpeedMs: 3.1,
+          agencyName: "中央氣象署 CWA",
+          source: "中央氣象署 CWA",
+          sourceUrl: "https://www.cwa.gov.tw/V8/C/W/County/County.html?CID=66",
+          shortTip: "薄針織＋防風外套（適應台灣清晨）"
+        },
+        clothing: {
+          inner: "透氣長袖上衣",
+          mid: "薄針織或衛衣",
+          outer: "下機前換上防風外套即可適應台北清晨氣溫",
+          accessories: "行李領取檢查、隨身護照收好"
+        }
+      }
+    ];
+
+    const defaultChecklist = [
+      { id: "c1", category: "保暖衣物", text: "高機能發熱衣 × 4–5 件（洋蔥式內層）", done: false },
+      { id: "c2", category: "保暖衣物", text: "發熱褲 / 保暖內搭褲 × 2–3 件", done: false },
+      { id: "c3", category: "保暖衣物", text: "刷毛衣 / 美麗諾毛衣 × 2–3 件", done: false },
+      { id: "c4", category: "保暖衣物", text: "防風防水厚羽絨外套（可抗零下濕冷）", done: false },
+      { id: "c5", category: "雪地配件", text: "防水防滑雪靴（高筒且抓地力佳）", done: false },
+      { id: "c6", category: "雪地配件", text: "厚羊毛襪 × 4–5 雙", done: false },
+      { id: "c7", category: "雪地配件", text: "毛帽、圍脖、防水觸控手套", done: false },
+      { id: "c8", category: "雪地配件", text: "抗 UV 墨鏡 / 雪鏡（少女峰與馬特宏峰必備）", done: false },
+      { id: "c9", category: "雪地配件", text: "暖暖包（貼式＋手握式）與輕便折疊傘", done: false },
+      { id: "c10", category: "證件與電子", text: "護照（效期 6 個月以上）與歐元／瑞朗現金", done: false },
+      { id: "c11", category: "證件與電子", text: "行動電源（低溫耗電快，建議隨身帶）", done: false },
+      { id: "c12", category: "證件與電子", text: "確認贈品：歐規轉接頭、行李束帶、歐洲4G SIM卡", done: false },
+      { id: "c13", category: "日用品與藥品", text: "高保濕護唇膏、護手霜、臉部乳液（策馬特/少女峰較乾）", done: false },
+      { id: "c14", category: "日用品與藥品", text: "高山症預防藥 / 感冒藥 / 個人常備藥", done: false },
+      { id: "c15", category: "日用品與藥品", text: "保溫瓶（裝熱水保暖）與牙刷牙膏（歐洲多不附）", done: false }
+    ];
+
+    let selectedDay = 1;
+    let selectedStopIndex = 0;
+    let mapMode = 'pin'; // 'pin' | 'route' | 'all'
+    let weatherChart = null;
+    let notesMap = {};
+    let checklistItems = [];
+
+    function loadState() {
+      try {
+        const savedNotes = localStorage.getItem('de_sw_26eud25br_notes');
+        if (savedNotes) notesMap = JSON.parse(savedNotes);
+      } catch (e) { notesMap = {}; }
+
+      try {
+        const savedList = localStorage.getItem('de_sw_26eud25br_checklist');
+        if (savedList) {
+          checklistItems = JSON.parse(savedList);
+        } else {
+          checklistItems = defaultChecklist.map(item => ({ ...item }));
+        }
+      } catch (e) {
+        checklistItems = defaultChecklist.map(item => ({ ...item }));
+      }
+    }
+
+    function saveNotes() {
+      try { localStorage.setItem('de_sw_26eud25br_notes', JSON.stringify(notesMap)); } catch (e) {}
+    }
+
+    function saveChecklist() {
+      try { localStorage.setItem('de_sw_26eud25br_checklist', JSON.stringify(checklistItems)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function makeGmapSearchUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function makeGmapEmbedPinUrl(query, zoom = 14) {
+      return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+    }
+
+    function makeGmapEmbedRouteUrl(origin, dest) {
+      return `https://maps.google.com/maps?saddr=${encodeURIComponent(origin)}&daddr=${encodeURIComponent(dest)}&ie=UTF8&output=embed`;
+    }
+
+    function makeGmapDirUrl(stops) {
+      if (!stops || stops.length === 0) return '#';
+      if (stops.length === 1) return makeGmapSearchUrl(stops[0].query);
+      const origin = encodeURIComponent(stops[0].query);
+      const destination = encodeURIComponent(stops[stops.length - 1].query);
+      const waypoints = stops.slice(1, -1).map(s => encodeURIComponent(s.query)).join('|');
+      let url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}`;
+      if (waypoints) url += `&waypoints=${waypoints}`;
+      return url;
+    }
+
+    const europeWaypoints = [
+      { query: "St. Gallen Switzerland" },
+      { query: "Andermatt Switzerland" },
+      { query: "Zermatt Switzerland" },
+      { query: "Interlaken Switzerland" },
+      { query: "Lucerne Switzerland" },
+      { query: "Neuschwanstein Castle Germany" },
+      { query: "Munich Germany" },
+      { query: "Konigssee Germany" }
+    ];
+
+    function updateMapModeButtons() {
+      const pinBtn = document.getElementById('mapModePinBtn');
+      const routeBtn = document.getElementById('mapModeRouteBtn');
+      const allBtn = document.getElementById('toggleAllRouteBtn');
+
+      if (mapMode === 'pin') {
+        pinBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-md bg-white text-sky-700 shadow-sm transition';
+        routeBtn.className = 'text-xs font-medium px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        allBtn.textContent = '歐洲總路線';
+      } else if (mapMode === 'route') {
+        pinBtn.className = 'text-xs font-medium px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        routeBtn.className = 'text-xs font-semibold px-2.5 py-1 rounded-md bg-white text-sky-700 shadow-sm transition';
+        allBtn.textContent = '歐洲總路線';
+      } else {
+        pinBtn.className = 'text-xs font-medium px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        routeBtn.className = 'text-xs font-medium px-2.5 py-1 rounded-md text-slate-600 hover:text-slate-900 transition';
+        allBtn.textContent = '回到當日';
+      }
+    }
+
+    function updateMap() {
+      const dayObj = itineraryData.find(d => d.day === selectedDay);
+      if (selectedStopIndex >= dayObj.stops.length) selectedStopIndex = 0;
+
+      const iframe = document.getElementById('gmapIframe');
+      const subtitle = document.getElementById('mapSubtitle');
+      const pinLabel = document.getElementById('currentPinLabel');
+      const pinLink = document.getElementById('currentPinGmapLink');
+      const routeLink = document.getElementById('dailyRouteGmapLink');
+      const pinsList = document.getElementById('mapPinsList');
+
+      updateMapModeButtons();
+
+      const activeStop = dayObj.stops[selectedStopIndex];
+
+      if (mapMode === 'all') {
+        subtitle.textContent = '歐洲段總路線預覽（聖加倫 → 國王湖）';
+        iframe.src = makeGmapEmbedRouteUrl("Munich Airport MUC", "Konigssee Germany");
+        pinLabel.textContent = '德瑞跨國路線（點右側開啟完整多點）';
+        pinLink.href = makeGmapSearchUrl("Switzerland Germany Alps");
+        routeLink.href = makeGmapDirUrl(europeWaypoints);
+        routeLink.innerHTML = '<span>開啟歐洲全路線</span><span>↗</span>';
+      } else if (mapMode === 'route' && dayObj.stops.length > 1) {
+        const first = dayObj.stops[0];
+        const last = dayObj.stops[dayObj.stops.length - 1];
+        subtitle.textContent = `Day ${dayObj.day}（${dayObj.date.slice(5)}）｜當日起終點路線`;
+        iframe.src = makeGmapEmbedRouteUrl(first.query, last.query);
+        pinLabel.textContent = `${first.name} → ${last.name}`;
+        pinLink.href = makeGmapSearchUrl(activeStop.query);
+        routeLink.href = makeGmapDirUrl(dayObj.stops);
+        routeLink.innerHTML = '<span>完整導航路線</span><span>↗</span>';
+      } else {
+        subtitle.textContent = `Day ${dayObj.day}（${dayObj.date.slice(5)}）｜${dayObj.region}`;
+        iframe.src = makeGmapEmbedPinUrl(activeStop.query, activeStop.zoom || 14);
+        pinLabel.textContent = `📍 ${activeStop.name}`;
+        pinLink.href = makeGmapSearchUrl(activeStop.query);
+        routeLink.href = makeGmapDirUrl(dayObj.stops);
+        routeLink.innerHTML = '<span>完整導航路線</span><span>↗</span>';
+      }
+
+      pinsList.innerHTML = dayObj.stops.map((s, idx) => {
+        const isCurrent = mapMode === 'pin' && idx === selectedStopIndex;
+        const badgeClass = s.type === 'hotel'
+          ? 'bg-amber-100 text-amber-800'
+          : s.type === 'airport'
+            ? 'bg-emerald-100 text-emerald-800'
+            : 'bg-sky-100 text-sky-800';
+        const typeText = s.type === 'hotel' ? '飯店' : s.type === 'airport' ? '機場' : '景點';
+        return `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-lg border transition ${isCurrent ? 'pin-active border-sky-600' : 'bg-slate-50 border-transparent hover:bg-slate-100'}">
+            <button data-idx="${idx}" class="pin-focus-btn flex items-center gap-2 text-left min-w-0 flex-1">
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${badgeClass} shrink-0">${typeText}</span>
+              <span class="text-xs font-medium text-slate-800 truncate">${s.name}</span>
+            </button>
+            <a href="${makeGmapSearchUrl(s.query)}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-sky-700 hover:text-sky-600 shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200 whitespace-nowrap">地圖</a>
+          </div>
+        `;
+      }).join('');
+
+      pinsList.querySelectorAll('.pin-focus-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedStopIndex = parseInt(btn.dataset.idx, 10);
+          mapMode = 'pin';
+          updateMap();
+        });
+      });
+    }
+
+    function renderDaySelector() {
+      const container = document.getElementById('daySelector');
+      container.innerHTML = itineraryData.map(d => {
+        const isActive = d.day === selectedDay;
+        return `
+          <button data-day="${d.day}" class="day-pill snap-start shrink-0 flex flex-col items-start px-3.5 py-2.5 rounded-xl border text-left transition ${isActive ? 'day-pill-active' : 'day-pill-inactive'}">
+            <div class="flex items-center gap-1.5 text-xs font-bold">
+              <span>D${d.day}</span>
+              <span class="opacity-80 font-normal">${d.date.slice(5)} (${d.weekday})</span>
+            </div>
+            <div class="text-[11px] mt-0.5 flex items-center gap-1.5 opacity-95">
+              <span>${d.weather.icon} ${d.weather.low}°~${d.weather.high}°</span>
+              <span class="opacity-80">💧${d.weather.humidity}%</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const activePill = container.querySelector('.day-pill-active');
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      const mobileDayLabel = document.getElementById('mobileDayLabel');
+      if (mobileDayLabel) {
+        const cur = itineraryData.find(x => x.day === selectedDay);
+        mobileDayLabel.textContent = cur ? `D${cur.day} · ${cur.date.slice(5)}` : `D${selectedDay}`;
+      }
+
+      container.querySelectorAll('.day-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedDay = parseInt(btn.dataset.day, 10);
+          selectedStopIndex = 0;
+          mapMode = 'pin';
+          renderDaySelector();
+          renderDayDetails();
+          updateMap();
+        });
+      });
+    }
+
+    function renderDayDetails() {
+      const d = itineraryData.find(item => item.day === selectedDay);
+      const container = document.getElementById('dayDetailContainer');
+      const noteValue = notesMap[d.day] || '';
+
+      const stopsHtml = d.stops.map((s, idx) => {
+        const badge = s.type === 'hotel'
+          ? '<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">住宿飯店</span>'
+          : s.type === 'airport'
+            ? '<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">機場航點</span>'
+            : '<span class="text-[10px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">重點景點</span>';
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg border border-slate-100 bg-slate-50/70">
+            <div class="space-y-0.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold text-slate-900">${s.name}</span>
+                ${badge}
+              </div>
+              <p class="text-xs text-slate-600">${s.desc}</p>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto sm:self-center shrink-0 pt-1 sm:pt-0">
+              <button data-stop-idx="${idx}" class="focus-stop-inline flex-1 sm:flex-initial text-center text-xs font-semibold text-slate-700 hover:text-sky-700 bg-white border border-slate-200 hover:border-sky-300 px-3 py-2 sm:py-1.5 rounded-lg whitespace-nowrap transition">預覽</button>
+              <a href="${makeGmapSearchUrl(s.query)}" target="_blank" rel="noopener noreferrer" class="flex-[1.6] sm:flex-initial justify-center inline-flex items-center gap-1 text-xs font-semibold text-sky-700 hover:text-sky-600 bg-white border border-sky-200 px-3 py-2 sm:py-1.5 rounded-lg whitespace-nowrap transition">
+                <span>以Google Maps開啟</span>
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const hotelCard = d.hotel ? `
+        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold text-amber-700 uppercase tracking-wider">🏨 當晚住宿飯店</div>
+              <div class="text-sm font-bold text-slate-900 mt-0.5">${d.hotel.name}</div>
+              <div class="text-xs text-slate-600 mt-1">地址：${d.hotel.address}</div>
+              <div class="text-xs text-slate-600">電話：${d.hotel.tel}</div>
+            </div>
+            <a href="${makeGmapSearchUrl(d.hotel.query)}" target="_blank" rel="noopener noreferrer" class="self-start shrink-0 text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-white px-3 py-1.5 rounded-lg transition">
+              飯店地圖定位 ↗
+            </a>
+          </div>
+        </div>
+      ` : `
+        <div class="bg-slate-100 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600">
+          🛏️ ${d.day === 10 ? '已返抵台北，旅程圓滿結束。' : '本晚夜宿長榮航空機上。'}
+        </div>
+      `;
+
+      const notesHtml = d.notes.length ? `
+        <ul class="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+          ${d.notes.map(n => `<li>${n}</li>`).join('')}
+        </ul>
+      ` : '';
+
+      container.innerHTML = `
+        <!-- Day Title Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-sky-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">DAY ${d.day}</span>
+              <span class="text-xs font-semibold text-slate-500">${d.date}（${d.weekday}）</span>
+              <span class="text-xs text-slate-400">· ${d.distance}</span>
+            </div>
+            <span class="text-xs font-medium bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">${d.region}</span>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 leading-snug">${d.title}</h2>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-100 text-xs">
+            <div class="bg-slate-50 rounded-lg px-3 py-2"><span class="text-slate-400 block text-[10px]">早餐</span><span class="font-medium text-slate-800">${d.meals.breakfast}</span></div>
+            <div class="bg-slate-50 rounded-lg px-3 py-2"><span class="text-slate-400 block text-[10px]">午餐</span><span class="font-medium text-slate-800">${d.meals.lunch}</span></div>
+            <div class="bg-slate-50 rounded-lg px-3 py-2"><span class="text-slate-400 block text-[10px]">晚餐</span><span class="font-medium text-slate-800">${d.meals.dinner}</span></div>
+          </div>
+        </div>
+
+        <!-- Weather, Humidity & Clothing Card -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-800">🌡️ 當天天氣預報與相對濕度（${d.weather.location}）</h3>
+            <a href="${d.weather.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition whitespace-nowrap" title="開啟官方氣象預報頁面"><span>${d.weather.source}</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <div class="bg-sky-50 border border-sky-100 rounded-lg p-3 text-center">
+              <div class="text-2xl mb-0.5">${d.weather.icon}</div>
+              <div class="text-xs font-semibold text-slate-700">${d.weather.condition}</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-100 rounded-lg p-3 text-center flex flex-col justify-center">
+              <span class="text-[10px] text-slate-400">氣溫範圍</span>
+              <span class="text-sm sm:text-base font-bold text-sky-700 mt-0.5">${d.weather.low}°～${d.weather.high}°C</span>
+            </div>
+            <div class="bg-cyan-50 border border-cyan-200 rounded-lg p-3 text-center flex flex-col justify-center">
+              <span class="text-[10px] text-cyan-700 font-semibold">💧 相對濕度</span>
+              <span class="text-base font-bold text-cyan-800 mt-0.5">${d.weather.humidity}%</span>
+              <span class="text-[10px] text-cyan-700/80 mt-0.5">${d.weather.humidityNote}</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-100 rounded-lg p-3 text-center flex flex-col justify-center">
+              <span class="text-[10px] text-slate-400">${d.weather.precipType}機率</span>
+              <span class="text-base font-bold text-slate-800 mt-0.5">${d.weather.precip}%</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-100 rounded-lg p-3 text-center flex flex-col justify-center col-span-2 sm:col-span-1">
+              <span class="text-[10px] text-slate-400">風向風速</span>
+              <span class="text-xs font-semibold text-slate-700 mt-0.5">${d.weather.wind}</span>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-100 pt-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">🧥 洋蔥式穿著建議</h4>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full ${d.weather.isPast ? 'bg-slate-100 text-slate-500 border border-slate-200' : d.weather.isLive ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-sky-50 text-sky-700 border border-sky-200'}">${d.weather.isPast ? '已結束（不再更新）' : d.weather.isLive ? '已依即時氣象自動調整' : '依預報快照產生'}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><span class="font-bold text-slate-800">內層：</span><span class="text-slate-600">${d.clothing.inner}</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><span class="font-bold text-slate-800">中層：</span><span class="text-slate-600">${d.clothing.mid}</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><span class="font-bold text-slate-800">外層：</span><span class="text-slate-600">${d.clothing.outer}</span></div>
+              <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100"><span class="font-bold text-slate-800">配件與鞋履：</span><span class="text-slate-600">${d.clothing.accessories}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stops & Notes -->
+        <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-800">📌 行程景點與 Google Maps 連結</h3>
+          <div class="space-y-2">${stopsHtml}</div>
+          ${notesHtml ? `<div class="mt-3 pt-3 border-t border-slate-100 bg-rose-50/50 rounded-lg p-3"><div class="text-xs font-bold text-rose-700 mb-1">⚠️ 行程提醒與備案</div>${notesHtml}</div>` : ''}
+        </div>
+
+        ${hotelCard}
+
+        <!-- Personal Notes -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <label for="dayNoteInput" class="text-xs font-bold text-slate-700">📝 我的當日備註（自動儲存）</label>
+            <span class="text-[11px] text-slate-400">可記錄必買清單、集合時間、自由活動想去的小店</span>
+          </div>
+          <textarea id="dayNoteInput" rows="3" placeholder="在此輸入 Day ${d.day} 的個人提醒..." class="w-full text-sm border border-slate-200 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-sky-500">${noteValue}</textarea>
+        </div>
+      `;
+
+      container.querySelectorAll('.focus-stop-inline').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedStopIndex = parseInt(btn.dataset.stopIdx, 10);
+          mapMode = 'pin';
+          updateMap();
+          if (window.innerWidth < 1024) {
+            const ms = document.getElementById('mapSection');
+            if (ms) ms.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          showToast(`已在 Google Maps 定位：${d.stops[selectedStopIndex].name}`);
+        });
+      });
+
+      const textarea = document.getElementById('dayNoteInput');
+      textarea.addEventListener('input', () => {
+        notesMap[d.day] = textarea.value;
+        saveNotes();
+      });
+    }
+
+    function renderWeatherTab() {
+      const ctx = document.getElementById('weatherChart').getContext('2d');
+      if (weatherChart) weatherChart.destroy();
+
+      const labels = itineraryData.map(d => `D${d.day} ${d.date.slice(5)}`);
+      const highs = itineraryData.map(d => d.weather.high);
+      const lows = itineraryData.map(d => d.weather.low);
+      const humidities = itineraryData.map(d => d.weather.humidity);
+      const precips = itineraryData.map(d => d.weather.precip);
+
+      const verticalCrosshairPlugin = {
+        id: 'verticalCrosshair',
+        beforeDatasetsDraw(chart) {
+          const active = chart.tooltip && chart.tooltip.getActiveElements ? chart.tooltip.getActiveElements() : [];
+          if (!active || !active.length) return;
+          const x = active[0].element.x;
+          const { top, bottom } = chart.chartArea;
+          const ctx = chart.ctx;
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([4, 4]);
+          ctx.lineWidth = 1.5;
+          ctx.strokeStyle = 'rgba(2, 132, 199, 0.75)';
+          ctx.moveTo(x, top);
+          ctx.lineTo(x, bottom);
+          ctx.stroke();
+          ctx.restore();
+        }
+      };
+
+      weatherChart = new Chart(ctx, {
+        data: {
+          labels,
+          datasets: [
+            {
+              type: 'line',
+              label: '最高溫 (°C)',
+              data: highs,
+              borderColor: '#f59e0b',
+              backgroundColor: '#f59e0b',
+              borderWidth: 2.5,
+              tension: 0.3,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '最低溫 (°C)',
+              data: lows,
+              borderColor: '#0284c7',
+              backgroundColor: '#0284c7',
+              borderWidth: 2.5,
+              tension: 0.3,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '相對濕度 (%)',
+              data: humidities,
+              borderColor: '#0891b2',
+              backgroundColor: '#0891b2',
+              borderDash: [5, 4],
+              borderWidth: 2.5,
+              tension: 0.3,
+              yAxisID: 'y1'
+            },
+            {
+              type: 'bar',
+              label: '降雨/降雪機率 (%)',
+              data: precips,
+              backgroundColor: 'rgba(14, 165, 233, 0.2)',
+              borderColor: 'rgba(14, 165, 233, 0.45)',
+              borderWidth: 1,
+              borderRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        plugins: [verticalCrosshairPlugin],
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          events: ['mousemove', 'mouseout', 'click', 'touchstart', 'touchmove'],
+          interaction: { mode: 'index', intersect: false },
+          scales: {
+            y: {
+              type: 'linear',
+              position: 'left',
+              title: { display: true, text: '氣溫 (°C)' },
+              grid: { color: '#f1f5f9' }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              min: 0,
+              max: 100,
+              title: { display: true, text: '相對濕度 / 降水機率 (%)' },
+              grid: { drawOnChartArea: false }
+            }
+          },
+          plugins: {
+            legend: { position: 'top' }
+          }
+        }
+      });
+
+      const tbody = document.getElementById('weatherTableBody');
+      const sourceKeys = itineraryData.map(d => d.weather.isPast ? '__PAST__' : `${d.weather.source}|${d.weather.sourceUrl}`);
+      const rowSpans = new Array(itineraryData.length).fill(1);
+      for (let i = 0; i < sourceKeys.length; ) {
+        let j = i + 1;
+        while (j < sourceKeys.length && sourceKeys[j] === sourceKeys[i]) j++;
+        rowSpans[i] = j - i;
+        for (let k = i + 1; k < j; k++) rowSpans[k] = 0;
+        i = j;
+      }
+
+      tbody.innerHTML = itineraryData.map((d, idx) => {
+        const span = rowSpans[idx];
+        const sourceCell = span > 0 ? `
+          <td rowspan="${span}" class="px-3 py-2.5 whitespace-nowrap align-middle text-center border-l border-slate-100 bg-white">
+            ${d.weather.isPast
+              ? '<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">已結束</span>'
+              : `<a href="${d.weather.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition whitespace-nowrap" title="開啟官方氣象預報頁面"><span>${d.weather.source}</span><span aria-hidden="true">↗</span></a>`
+            }
+          </td>` : '';
+        return `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <span class="font-bold text-slate-900">D${d.day}</span>
+            <span class="text-xs text-slate-500 ml-1">${d.date.slice(5)} (${d.weekday})</span>
+          </td>
+          <td class="px-3 py-2.5 text-slate-700 font-medium whitespace-nowrap">${d.weather.location}</td>
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <span class="font-bold text-sky-700">${d.weather.low}°</span>
+            <span class="text-slate-400 mx-0.5">~</span>
+            <span class="font-bold text-amber-600">${d.weather.high}°C</span>
+          </td>
+          <td class="px-3 py-2.5 whitespace-nowrap">
+            <span class="inline-flex items-center gap-1 font-bold text-cyan-800 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-full text-xs">💧 ${d.weather.humidity}%</span>
+          </td>
+          <td class="px-3 py-2.5 text-xs text-slate-700 font-medium whitespace-nowrap">${d.weather.wind}</td>
+          <td class="px-3 py-2.5 text-xs text-slate-600 whitespace-nowrap">${d.weather.icon} ${d.weather.condition} · ${d.weather.precip}%</td>
+          <td class="px-3 py-2.5 text-xs text-slate-600 min-w-[220px] max-w-[280px] whitespace-normal leading-snug">${d.weather.shortTip}</td>
+          ${sourceCell}
+        </tr>
+      `;
+      }).join('');
+    }
+
+    function renderHotelsTab() {
+      const uniqueHotels = [];
+      const seen = new Set();
+      itineraryData.forEach(d => {
+        if (d.hotel && !seen.has(d.hotel.name)) {
+          seen.add(d.hotel.name);
+          const nights = itineraryData.filter(x => x.hotel && x.hotel.name === d.hotel.name).map(x => x.date.slice(5));
+          uniqueHotels.push({ ...d.hotel, region: d.region, nights });
+        }
+      });
+
+      const grid = document.getElementById('hotelsGrid');
+      grid.innerHTML = uniqueHotels.map(h => `
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">${h.nights.join('、')} 入住（共 ${h.nights.length} 晚）</span>
+            </div>
+            <h3 class="text-sm font-bold text-slate-900 leading-snug">${h.name}</h3>
+            <p class="text-xs text-slate-600">📍 ${h.address}</p>
+            <p class="text-xs text-slate-600">📞 ${h.tel}</p>
+          </div>
+          <a href="${makeGmapSearchUrl(h.query)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 w-full text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 py-2 rounded-lg transition">
+            <span>在 Google Maps 開啟飯店位置</span><span>↗</span>
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function renderChecklist() {
+      const categories = ["保暖衣物", "雪地配件", "證件與電子", "日用品與藥品"];
+      const container = document.getElementById('checklistCategories');
+
+      const total = checklistItems.length;
+      const done = checklistItems.filter(i => i.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('checklistBadge').textContent = `${done}/${total}`;
+      document.getElementById('checklistProgressText').textContent = `已完成 ${done} / ${total} (${pct}%)`;
+      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+
+      container.innerHTML = categories.map(cat => {
+        const items = checklistItems.filter(i => i.category === cat);
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2.5">
+            <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center justify-between">
+              <span>${cat}</span>
+              <span class="text-slate-400 font-medium">${items.filter(i => i.done).length}/${items.length}</span>
+            </h3>
+            <div class="space-y-2">
+              ${items.map(item => `
+                <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-2">
+                  <label class="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
+                    <input type="checkbox" data-id="${item.id}" class="check-item w-4 h-4 rounded text-sky-600 focus:ring-sky-500" ${item.done ? 'checked' : ''} />
+                    <span class="text-xs sm:text-sm ${item.done ? 'line-through text-slate-400' : 'text-slate-800'} break-words">${item.text}</span>
+                  </label>
+                  <button data-id="${item.id}" class="delete-item-btn text-slate-300 hover:text-rose-500 text-sm px-1 transition" title="刪除">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.check-item').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const item = checklistItems.find(i => i.id === cb.dataset.id);
+          if (item) {
+            item.done = cb.checked;
+            saveChecklist();
+            renderChecklist();
+          }
+        });
+      });
+
+      container.querySelectorAll('.delete-item-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          checklistItems = checklistItems.filter(i => i.id !== btn.dataset.id);
+          saveChecklist();
+          renderChecklist();
+          showToast('已刪除該項目');
+        });
+      });
+    }
+
+    function setupTabs() {
+      const tabs = document.querySelectorAll('.nav-tab');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.tab;
+          tabs.forEach(t => {
+            t.classList.remove('tab-active');
+            t.classList.add('tab-inactive');
+          });
+          tab.classList.add('tab-active');
+          tab.classList.remove('tab-inactive');
+
+          panels.forEach(p => p.classList.add('hidden'));
+          document.getElementById(`tab-${target}`).classList.remove('hidden');
+
+          const mobileBar = document.getElementById('mobileBottomBar');
+          if (mobileBar) {
+            mobileBar.classList.toggle('hidden', target !== 'itinerary');
+          }
+          if (target === 'weather') {
+            renderWeatherTab();
+          }
+        });
+      });
+    }
+
+    document.getElementById('prevDayBtn').addEventListener('click', () => {
+      if (selectedDay > 1) {
+        selectedDay--;
+        selectedStopIndex = 0;
+        mapMode = 'pin';
+        renderDaySelector();
+        renderDayDetails();
+        updateMap();
+      }
+    });
+
+    document.getElementById('nextDayBtn').addEventListener('click', () => {
+      if (selectedDay < itineraryData.length) {
+        selectedDay++;
+        selectedStopIndex = 0;
+        mapMode = 'pin';
+        renderDaySelector();
+        renderDayDetails();
+        updateMap();
+      }
+    });
+
+    document.getElementById('mobilePrevDayBtn').addEventListener('click', () => {
+      if (selectedDay > 1) {
+        selectedDay--;
+        selectedStopIndex = 0;
+        mapMode = 'pin';
+        renderDaySelector();
+        renderDayDetails();
+        updateMap();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('mobileNextDayBtn').addEventListener('click', () => {
+      if (selectedDay < itineraryData.length) {
+        selectedDay++;
+        selectedStopIndex = 0;
+        mapMode = 'pin';
+        renderDaySelector();
+        renderDayDetails();
+        updateMap();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('mobileJumpMapBtn').addEventListener('click', () => {
+      const ms = document.getElementById('mapSection');
+      if (ms) ms.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('mapModePinBtn').addEventListener('click', () => {
+      mapMode = 'pin';
+      updateMap();
+    });
+
+    document.getElementById('mapModeRouteBtn').addEventListener('click', () => {
+      const dayObj = itineraryData.find(d => d.day === selectedDay);
+      if (dayObj.stops.length <= 1) {
+        showToast('當日僅有 1 個航點，已顯示單點定位');
+        mapMode = 'pin';
+      } else {
+        mapMode = 'route';
+      }
+      updateMap();
+    });
+
+    document.getElementById('toggleAllRouteBtn').addEventListener('click', () => {
+      mapMode = mapMode === 'all' ? 'pin' : 'all';
+      updateMap();
+    });
+
+
+
+    document.getElementById('addChecklistForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newItemInput');
+      const cat = document.getElementById('newItemCategory').value;
+      const text = input.value.trim();
+      if (!text) return;
+      checklistItems.push({ id: `u_${Date.now()}`, category: cat, text, done: false });
+      input.value = '';
+      saveChecklist();
+      renderChecklist();
+      showToast('已新增打包項目');
+    });
+
+    document.getElementById('resetChecklistBtn').addEventListener('click', () => {
+      checklistItems = defaultChecklist.map(i => ({ ...i, done: false }));
+      saveChecklist();
+      renderChecklist();
+      showToast('已重置為預設清單');
+    });
+
+
+
+    function parseWindMs(windStr) {
+      const m = String(windStr || '').match(/([0-9]+(?:\.[0-9]+)?)\s*m\/s/);
+      return m ? parseFloat(m[1]) : 0;
+    }
+
+    function generateClothingAdvice(d) {
+      const w = d.weather;
+      const low = Number(w.low);
+      const high = Number(w.high);
+      const hum = Number(w.humidity);
+      const pop = Number(w.precip);
+      const windMs = (w.windSpeedMs !== undefined && w.windSpeedMs !== null) ? Number(w.windSpeedMs) : parseWindMs(w.wind);
+      const cond = String(w.condition || '');
+      const isFlight = (d.day === 1 || d.day === 9);
+      const isAlpine = (d.day === 4 || d.day === 5);
+      const isSnow = cond.includes('雪') || (w.precipType && w.precipType.includes('雪') && pop >= 20);
+      const isRain = cond.includes('雨') || (w.precipType && w.precipType.includes('雨') && pop >= 30);
+
+      let inner, mid, outer, shortOuter;
+      const acc = [];
+      const shortAcc = [];
+
+      if (low <= -8 || high <= -2) {
+        inner = '極保暖高機能發熱衣＋發熱褲（排汗保暖避免失溫）';
+        mid = '刷毛衣＋輕羽絨內膽，搭配厚羊毛襪';
+        outer = '防水防風極保暖厚羽絨外套或 Gore-Tex 雪衣';
+        shortOuter = '極保暖防水羽絨';
+        acc.push('圍脖', '毛帽', '防風防水厚手套', '高抓地力防滑雪靴', '暖暖包');
+        shortAcc.push('圍脖', '毛帽', '雪靴');
+      } else if (low <= -2 || high <= 2) {
+        inner = '厚款發熱衣＋發熱褲（戶外低溫接近零下）';
+        mid = '刷毛外套或羊毛針織毛衣（室內暖氣強方便穿脫）';
+        outer = '防水防風厚羽絨外套';
+        shortOuter = '防水厚羽絨衣';
+        acc.push('毛帽', '保暖防水手套', '防水防滑雪靴');
+        shortAcc.push('毛帽', '手套', '雪靴');
+      } else if (low <= 5 || high <= 10) {
+        inner = '吸濕排汗長袖發熱衣';
+        mid = '保暖針織毛衣或輕薄抓絨衣';
+        outer = '防風保暖大衣或中長版羽絨外套';
+        shortOuter = '防風大衣／羽絨衣';
+        acc.push('圍巾', '薄手套', '防滑防水靴');
+        shortAcc.push('圍巾', '防水靴');
+      } else if (high <= 18) {
+        inner = '透氣長袖棉質上衣或薄發熱衣';
+        mid = '寬鬆針織衫或刷毛衛衣';
+        outer = '輕便防風保暖外套';
+        shortOuter = '輕便防風外套';
+        acc.push('好穿脫球鞋');
+        shortAcc.push('球鞋');
+      } else {
+        inner = '透氣長袖上衣（溫差大建議洋蔥式）';
+        mid = '薄針織衫或寬鬆衛衣';
+        outer = '輕便防風外套（備早晚微涼）';
+        shortOuter = '輕便外套';
+        acc.push('好走球鞋');
+        shortAcc.push('球鞋');
+      }
+
+      if (windMs >= 5.0) {
+        outer += `（風速 ${windMs.toFixed(1)} m/s 較強，加強防風）`;
+        if (!acc.includes('圍脖') && !acc.includes('圍巾')) acc.push('圍巾防風');
+      }
+
+      if (isRain) {
+        outer = outer.replace('輕便外套', '防撥水輕便外套').replace('輕便防風外套', '防撥水防風外套');
+        if (!shortOuter.includes('防水') && !shortOuter.includes('防撥水')) {
+          shortOuter = '防撥水' + shortOuter;
+        }
+        acc.push(`折疊傘（降雨 ${pop}%）`);
+        if (!shortAcc.includes('折疊傘')) shortAcc.unshift('折疊傘');
+      } else if (isSnow && pop >= 30) {
+        acc.push(`防水帽／備用襪（降雪 ${pop}%，防潮防滑）`);
+      }
+
+      if (hum >= 85) {
+        acc.push(`高濕（${hum}%）偏濕冷注意防潮`);
+      } else if (hum <= 65) {
+        acc.push(`偏乾燥（${hum}%）備護唇膏與乳液`);
+        if (!shortAcc.includes('護唇膏')) shortAcc.push('保濕');
+      }
+
+      if (isAlpine) {
+        acc.push('抗 UV 墨鏡／雪鏡（雪地反光強）');
+        if (!shortAcc.includes('墨鏡')) shortAcc.unshift('墨鏡');
+      }
+
+      if (isFlight) {
+        acc.push('頸枕、眼罩、彈性襪（長途飛行舒適）');
+        mid = '寬鬆針織衫或刷毛衛衣（機艙冷氣偏強）';
+      }
+
+      const uniqueAcc = [...new Set(acc)];
+      const uniqueShortAcc = [...new Set(shortAcc)].slice(0, 3);
+      return {
+        inner,
+        mid,
+        outer,
+        accessories: uniqueAcc.join('、'),
+        shortTip: `${shortOuter}；${uniqueShortAcc.join('、')}`
+      };
+    }
+
+    function applyDynamicClothing(d) {
+      const advice = generateClothingAdvice(d);
+      d.clothing = {
+        inner: advice.inner,
+        mid: advice.mid,
+        outer: advice.outer,
+        accessories: advice.accessories
+      };
+      d.weather.shortTip = advice.shortTip;
+    }
+
+    function degToCompass(deg) {
+      const dirs = ['北風', '東北風', '東風', '東南風', '南風', '西南風', '西風', '西北風'];
+      return dirs[Math.round(((deg % 360) / 45)) % 8];
+    }
+
+    function wmoToInfo(code) {
+      if (code === 0) return { icon: '☀️', text: '晴朗' };
+      if (code <= 2) return { icon: '⛅', text: '多雲時晴' };
+      if (code === 3) return { icon: '☁️', text: '陰天多雲' };
+      if (code >= 45 && code <= 48) return { icon: '🌫️', text: '起霧濕冷' };
+      if (code >= 51 && code <= 57) return { icon: '🌦️', text: '毛毛雨' };
+      if (code >= 61 && code <= 67) return { icon: '🌧️', text: '有雨' };
+      if (code >= 71 && code <= 77) return { icon: '🌨️', text: '降雪' };
+      if (code >= 80 && code <= 82) return { icon: '🌧️', text: '陣雨' };
+      if (code >= 85 && code <= 86) return { icon: '❄️', text: '陣雪' };
+      if (code >= 95) return { icon: '⛈️', text: '雷雨' };
+      return { icon: '☁️', text: '多雲' };
+    }
+
+    function humidityNoteFromVal(h) {
+      if (h >= 85) return '高濕冷注意防潮';
+      if (h >= 75) return '偏濕涼';
+      if (h <= 65) return '偏乾燥注意保濕';
+      return '適中';
+    }
+
+    function getTodayIsoLocal() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function markPastDays() {
+      const todayIso = getTodayIsoLocal();
+      itineraryData.forEach(d => {
+        d.weather.isPast = d.date.replace(/\//g, '-') < todayIso;
+      });
+    }
+
+    async function fetchLiveWeather(manual = false) {
+      const btn = document.getElementById('refreshWeatherBtn');
+      const sub = document.getElementById('weatherSourceSubtitle');
+      const todayIso = getTodayIsoLocal();
+      markPastDays();
+
+      const targetDays = itineraryData.filter(d => d.date.replace(/\//g, '-') >= todayIso);
+      const skippedCount = itineraryData.length - targetDays.length;
+
+      if (targetDays.length === 0) {
+        if (sub) sub.textContent = '所有行程日期皆已結束，不再自動更新氣象資料';
+        if (manual) showToast('行程已全部結束，無須更新');
+        renderDayDetails();
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '更新中...';
+      }
+      let updatedCount = 0;
+      const tasks = targetDays.map(async (d) => {
+        const w = d.weather;
+        const isoDate = d.date.replace(/\//g, '-');
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${w.lat}&longitude=${w.lng}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant,relative_humidity_2m_mean&wind_speed_unit=ms&timezone=auto&start_date=${isoDate}&end_date=${isoDate}&models=${w.model}`;
+        try {
+          const res = await fetch(url);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data.daily || !data.daily.time || !data.daily.time.length) return;
+          const maxT = data.daily.temperature_2m_max[0];
+          const minT = data.daily.temperature_2m_min[0];
+          const hum = data.daily.relative_humidity_2m_mean ? data.daily.relative_humidity_2m_mean[0] : null;
+          const pop = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[0] : null;
+          const windSpd = data.daily.wind_speed_10m_max ? data.daily.wind_speed_10m_max[0] : null;
+          const windDeg = data.daily.wind_direction_10m_dominant ? data.daily.wind_direction_10m_dominant[0] : null;
+          const code = data.daily.weather_code ? data.daily.weather_code[0] : null;
+
+          if (maxT !== null && maxT !== undefined) w.high = Math.round(maxT);
+          if (minT !== null && minT !== undefined) w.low = Math.round(minT);
+          if (hum !== null && hum !== undefined) {
+            w.humidity = Math.round(hum);
+            w.humidityNote = humidityNoteFromVal(w.humidity);
+          }
+          if (pop !== null && pop !== undefined) w.precip = Math.round(pop);
+          if (windSpd !== null && windSpd !== undefined) {
+            const dir = windDeg !== null && windDeg !== undefined ? degToCompass(windDeg) : '微風';
+            w.windSpeedMs = Number(windSpd);
+            w.wind = `${dir} ${w.windSpeedMs.toFixed(1)} m/s`;
+          }
+          if (code !== null && code !== undefined) {
+            const info = wmoToInfo(code);
+            w.icon = info.icon;
+            w.condition = info.text;
+          }
+          w.source = w.agencyName || w.source;
+          w.isLive = true;
+          applyDynamicClothing(d);
+          updatedCount++;
+        } catch (err) {
+          // Keep verified snapshot if network/date out of range
+        }
+      });
+
+      await Promise.all(tasks);
+      const nowStr = new Date().toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
+      if (updatedCount > 0) {
+        const skipNote = skippedCount > 0 ? `，已略過 ${skippedCount} 天已過日期` : '';
+        if (sub) sub.textContent = `已於今日 ${nowStr} 更新 ${updatedCount}/${targetDays.length} 天未來行程${skipNote}（Open-Meteo · DWD ICON／氣象模型，°C / % / m/s）`;
+        renderDaySelector();
+        renderDayDetails();
+        if (!document.getElementById('tab-weather').classList.contains('hidden')) {
+          renderWeatherTab();
+        }
+        if (manual) showToast(`已更新 ${updatedCount} 天未來天氣與穿著建議${skipNote}`);
+      } else if (manual) {
+        showToast('目前無法連線即時氣象 API，顯示預報快照');
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '↻ 即時更新天氣';
+      }
+    }
+
+    document.getElementById('refreshWeatherBtn').addEventListener('click', () => fetchLiveWeather(true));
+
+    // Init
+    loadState();
+    markPastDays();
+    itineraryData.forEach(d => applyDynamicClothing(d));
+    setTimeout(() => fetchLiveWeather(false), 400);
+    setupTabs();
+    renderDaySelector();
+    renderDayDetails();
+    updateMap();
+    renderHotelsTab();
+    renderChecklist();
+  </script>
+</body>
+</html>
